@@ -11,9 +11,9 @@ In its simplest form we may think of the question as a path through our model gr
 
 Here we are specifying a path through the graph by starting with a model and following one of its attributes to a linked model. In this case, the Experiment model has a 'sample' attribute that points to the Sample model. The Sample model has an attribute 'sample_name' which is a piece of data.
 
-But note that this is NOT a valid question (yet).
-
 All questions thus begin at a model and end at a piece of data (string, integer, date, etc.)
+
+**But note that this is NOT a valid question (yet).**
 
 Unfortunately the actual data set has many "experiments" and "samples", so this query does not suffice. We need to apply filters to deal with multiple items.
 
@@ -46,4 +46,37 @@ There are a handful of predicate types, each of which take various arguments.
 
 ## Model
 
-A Model predicate is our usual starting point and specifies a list. Model predicates can accept an arbitrary number of filter [] arguments.
+A Model predicate is our query starting point and specifies a set of records. Model predicates can accept an arbitrary number of filter [] arguments, followed by:
+
+    ::first - reduce this model to a single item
+    ::all - return a vector of values for this model, labeled with this model's identifiers
+
+## Record
+
+A Record predicate follows after a Model predicate. The valid arguments are:
+
+    <attribute_name> - a string specifying an attribute on this model
+    ::has, <attribute_name> - a boolean test for the existence of <attribute_name> (i.e., the data is not null)
+    ::identifier - an alias for the attribute_name of this Model's identifier. E.g., if a Sample has identifier attribute 'sample_name', '::identifier' will return the same value as 'sample_name'
+
+## String
+
+Column attributes usually just return their value. However, you may optionally follow them with arguments to apply a boolean test.
+
+    ::equals, <string> - A boolean test for equality, e.g. [ 'sample_name', '::equals', 'Dumbo' ]
+    ::in, [ list of strings ] - A boolean test for membership, e.g., [ 'sample_name', '::in', [ 'ant', 'bear', 'cat' ] ]
+    ::matches, <string> - A boolean test for a regular expression match, e.g., [ 'sample_name', '::matches', '[GD]umbo' ]
+
+## Integer, DateTime
+
+Both of these column predicate types take the same test arguments:
+    ::<= - less than or equals
+    ::< - less than
+    ::>= - greater than or equals
+    ::> - greater than
+    ::= - equals
+
+## File
+
+    ::url - a URL to retrieve this file resource
+    ::path - the filename/path for this file resource
