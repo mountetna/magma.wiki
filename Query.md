@@ -70,6 +70,7 @@ Column attributes usually just return their value. However, you may optionally f
 ## Integer, DateTime
 
 Both of these column predicate types take the same test arguments:
+
     ::<= - less than or equals
     ::< - less than
     ::>= - greater than or equals
