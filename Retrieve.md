@@ -26,7 +26,7 @@ If you just want data and no templates, you might prefer TSV format:
 
     { "format" : "tsv"` }
 
-# Filtering queries
+### Filtering queries
 
 A final keyword is available, `filter`. This allows you to select a subset records according to their attribute values. For example, we might try:
 
