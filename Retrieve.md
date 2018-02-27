@@ -26,6 +26,16 @@ If you just want data and no templates, you might prefer TSV format:
 
     { "format" : "tsv"` }
 
+# Filtering queries
+
+A final keyword is available, `filter`. This allows you to select a subset records according to their attribute values. For example, we might try:
+
+    { "project_name" : "labors", "model_name" : "prize",
+      "record_names" : "all", "attribute_names" : "all",
+      "filter" : "worth>5 name~L" }
+
+Here we have filtered "prize" records on two attributes, the 'worth' and the 'name' attribute. The former must be > 5, the latter must match the regular expression `/L/`. Date/time attributes are in ISO8601 format (2000-01-01T10:10)
+
 # Getting data
 
 If you are just getting started on your project, you probably want to begin with this query:
@@ -40,6 +50,12 @@ Next, you might get a TSV of records:
 
     { "project_name": "my_project", "model_name" : "my_model",
       "record_names": "all", "attribute_names": "all", "format": "tsv" }
+
+You might be interested in filtering on the 'updated_at' attribute, which all records have by default:
+
+    { "project_name": "my_project", "model_name" : "my_model",
+      "record_names": "all", "attribute_names": "all",
+      "filter": "updated_at>2010-01-01", "format": "tsv" }
 
 ## Getting files
 Some Magma records contain links to files (file or image attributes). You can retrieve these links with a query:
