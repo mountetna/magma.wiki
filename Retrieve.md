@@ -69,4 +69,4 @@ Some Magma records contain links to files (file or image attributes). You can re
 
 With the links in hand you may use curl, wget, etc., to download the files.
 
-You can also use this [magma_get](https://raw.githubusercontent.com/mountetna/magma/master/bin/magma_get) script to do bulk download of all the files for a given model/attribute.
+You can also use this [magma_get](https://raw.githubusercontent.com/mountetna/magma/master/bin/magma_get) script to do bulk download of all the files for a given model/attribute. The script requires you to set the environment variable TOKEN with your [Janus token](https://github.com/mountetna/janus#public-key-login).
