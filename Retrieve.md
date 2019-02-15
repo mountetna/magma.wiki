@@ -30,23 +30,27 @@ If you just want data and no templates, you might prefer TSV format:
 
 A final keyword is available, `filter`. This allows you to select a subset records according to their attribute values. For example, we might try:
 
-    { "project_name" : "labors", "model_name" : "prize",
-      "record_names" : "all", "attribute_names" : "all",
-      "filter" : "worth>5 name~L" }
+    {
+      "project_name" : "labors",
+      "model_name" : "prize",
+      "record_names" : "all",
+      "attribute_names" : "all",
+      "filter" : "worth>5 name~L"
+    }
 
 Here we have filtered "prize" records on two attributes, the 'worth' and the 'name' attribute. The former must be > 5, the latter must match the regular expression `/L/`. Date/time attributes are in ISO8601 format (2000-01-01T10:10)
 
 # Getting data
 
-If you are just getting started on your project, you probably want to begin with this query:
+If you are just getting started on your project, you probably want to begin by posting this query to /retrieve:
 
     { "project_name": "my_project", "model_name": "all",
       "record_names":[], "attribute_names": "all" }
 
-This will give you just the templates for your project, which you can use for informing your subsequent requests (for example getting model_names and attribute_names).
+This will return a set of JSON templates that describe the data models for your project, which you can use for informing your subsequent requests (for example getting model_names and attribute_names).
 
 ## Getting a data table
-Next, you might get a TSV of records:
+Next, you might get a TSV of records by posting this query to /retrieve:
 
     { "project_name": "my_project", "model_name" : "my_model",
       "record_names": "all", "attribute_names": "all", "format": "tsv" }
